@@ -1,5 +1,11 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
+import astrolab from 'astrolab-ui';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  integrations: [
+    astrolab({
+      scripts: ['src/index.ts'],
+      stylesheets: ['src/styles.css']
+    })
+  ]
+});

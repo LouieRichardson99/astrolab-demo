@@ -1,0 +1,8 @@
+{
+  "props": {
+    "variant": "primary"
+  },
+  "slots": {
+    "default": "Click Me"
+  }
+}

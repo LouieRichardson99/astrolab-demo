@@ -1,16 +1,81 @@
----
-
----
-
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Astrolab Demo</title>
+  </head>
+  <body>
+    <h1>Astrolab Demo</h1>
+    <p>
+      Astrolab is an Astro integration that brings an isolated UI development
+      tool into your Astro environment.
+    </p>
+    <p>
+      <a href="/_astrolab">Go to Astrolab</a>
+    </p>
+    <h3>Integration Configuration</h3>
+    <p>
+      The integration is registered in <code>astro.config.mjs</code> with <code
+        >scripts</code
+      > and <code>stylesheets</code> options:
+    </p>
+    <pre><code>astrolab(&#123;
+  scripts: ['src/index.ts'],
+  stylesheets: ['src/styles.css']
+&#125;)</code></pre>
+    <ul>
+      <li>
+        <strong>Scripts Injection:</strong> Each listed entry is injected into Astrolab
+        so components can access shared utilities or setup code.
+      </li>
+      <li>
+        <strong>Stylesheets Injection:</strong> Global styles are applied to the
+        preview environment ensuring components render as they would in the real
+        site.
+      </li>
+    </ul>
+    <h3>Labs Feature</h3>
+    <p>
+      The <code>labs</code> directory (<code>src/labs</code>) holds JSON files
+      that define example props & slot content for components. These are
+      automatically discovered by Astrolab.
+    </p>
+    <p>Example: <code>src/labs/Button.json</code></p>
+    <pre><code>&#123;
+  "props": &#123; "variant": "primary" &#125;,
+  "slots": &#123; "default": "Click Me" &#125;
+&#125;</code></pre>
+  </body>
 </html>
+
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 1rem;
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  a {
+    color: hsl(240, 100%, 50%);
+    text-decoration: none;
+  }
+
+  pre {
+    background: hsl(210, 20%, 95%);
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+
+  ul,
+  ol {
+    line-height: 1.4;
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'tertiary';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  disabled?: boolean;
+  fullWidth?: boolean;
+}
+
+const {
+  variant = 'secondary',
+  size = 'md',
+  href,
+  disabled = false,
+  fullWidth = false
+} = Astro.props;
+
+const Element = href ? 'a' : 'button';
+---
+
+<Element
+  class={`btn btn--${variant} btn--${size} ${fullWidth ? 'btn--full-width' : ''}`}
+  href={href}
+  disabled={disabled && !href}
+  aria-disabled={disabled ? 'true' : 'false'}
+>
+  <slot />
+</Element>
+
+<style>
+  .btn {
+    border: none;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: all 0.18s ease;
+    outline: none;
+  }
+
+  .btn--full-width {
+    width: 100%;
+  }
+
+  /* Sizes */
+  .btn--sm {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.75rem;
+  }
+  .btn--md {
+    font-size: 0.875rem;
+    padding: 0.6rem 1rem;
+  }
+  .btn--lg {
+    font-size: 1rem;
+    padding: 0.85rem 1.25rem;
+  }
+
+  /* Variants */
+  .btn--primary {
+    background: #2563eb;
+    color: #fff;
+  }
+  .btn--primary:hover:not([aria-disabled='true']) {
+    background: #1d4ed8;
+  }
+  .btn--primary:active:not([aria-disabled='true']) {
+    background: #1e40af;
+  }
+
+  .btn--secondary {
+    background: #e5e7eb;
+    color: #111827;
+  }
+  .btn--secondary:hover:not([aria-disabled='true']) {
+    background: #d1d5db;
+  }
+  .btn--secondary:active:not([aria-disabled='true']) {
+    background: #9ca3af;
+  }
+
+  .btn--tertiary {
+    background: transparent;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+  }
+  .btn--tertiary:hover:not([aria-disabled='true']) {
+    background: rgba(37, 99, 235, 0.08);
+  }
+  .btn--tertiary:active:not([aria-disabled='true']) {
+    background: rgba(37, 99, 235, 0.16);
+  }
+
+  /* Focus styles */
+  .btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+  }
+
+  /* Disabled state */
+  .btn[aria-disabled='true'],
+  .btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+</style>

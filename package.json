@@ -9,6 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.13.9"
+    "astro": "^5.13.9",
+    "astrolab-ui": "^1.2.0"
   }
 }
